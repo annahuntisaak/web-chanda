@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getEntry, render } from 'astro:content';
+
+const home = await getEntry('pages', 'home');
+const { Content } = await render(home);
+---
+<Layout title={home.data.title} current="Home">
+  <h1>{home.data.title}</h1>
+  {home.data.subtitle && <p class="subtitle">{home.data.subtitle}</p>}
+  <Content />
+</Layout>

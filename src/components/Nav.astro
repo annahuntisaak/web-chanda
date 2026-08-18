@@ -1,0 +1,19 @@
+---
+const { current } = Astro.props;
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/research/', label: 'Research' },
+  { href: '/writing/', label: 'Writing' },
+  { href: '/teaching/', label: 'Teaching' },
+  { href: '/service/', label: 'Service' },
+  { href: '/arts/', label: 'Arts' },
+  { href: '/contact/', label: 'Contact' },
+];
+---
+<nav class="site-nav">
+  {links.map((link) => (
+    <a href={link.href} aria-current={current === link.label ? 'page' : undefined}>
+      {link.label}
+    </a>
+  ))}
+</nav>

@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const items = await getCollection('arts');
+---
+<Layout title="Arts" current="Arts">
+  <h1>Arts</h1>
+  <div class="arts-grid">
+    {items.map((item) => (
+      <figure>
+        {item.data.image && <img src={item.data.image} alt={item.data.title} loading="lazy" />}
+        <figcaption>
+          <strong>{item.data.title}</strong>
+          {(item.data.medium || item.data.year) && (
+            <div>{[item.data.medium, item.data.year].filter(Boolean).join(', ')}</div>
+          )}
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</Layout>

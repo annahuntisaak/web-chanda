@@ -1,0 +1,161 @@
+:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-muted: #5f5f5f;
+  --color-accent: #7a4f2f;
+  --color-border: #e4e0da;
+  --max-width: 46rem;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.6;
+  font-size: 1.05rem;
+}
+
+.site {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  width: 100%;
+}
+
+header.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: 1.75rem 0 1.25rem;
+}
+
+.site-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+nav.site-nav {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+}
+
+nav.site-nav a {
+  color: var(--color-muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+nav.site-nav a:hover,
+nav.site-nav a[aria-current="page"] {
+  color: var(--color-accent);
+}
+
+main {
+  flex: 1;
+  padding: 2.75rem 0 4rem;
+}
+
+main h1 {
+  font-size: 1.9rem;
+  margin: 0 0 0.4rem;
+}
+
+.subtitle {
+  color: var(--color-muted);
+  margin: 0 0 2rem;
+}
+
+.entry {
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.entry:last-child {
+  border-bottom: none;
+}
+
+.entry h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.25rem;
+}
+
+.entry h2 a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.entry h2 a:hover {
+  color: var(--color-accent);
+}
+
+.entry .meta {
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  margin: 0 0 0.5rem;
+}
+
+.entry p {
+  margin: 0;
+}
+
+.arts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.25rem;
+}
+
+.arts-grid figure {
+  margin: 0;
+}
+
+.arts-grid img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  display: block;
+}
+
+.arts-grid figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.88rem;
+  color: var(--color-muted);
+}
+
+a {
+  color: var(--color-accent);
+}
+
+footer.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 1.5rem 0;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #16140f;
+    --color-text: #ece7de;
+    --color-muted: #a9a196;
+    --color-accent: #d8a973;
+    --color-border: #322d24;
+  }
+}

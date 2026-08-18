@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const items = await getCollection('teaching');
+---
+<Layout title="Teaching" current="Teaching">
+  <h1>Teaching</h1>
+  {items.map((item) => (
+    <article class="entry">
+      <h2>{item.data.title}</h2>
+      <p class="meta">
+        {item.data.institution}
+        {item.data.institution && item.data.term && ' · '}
+        {item.data.term}
+      </p>
+      {item.data.description && <p>{item.data.description}</p>}
+    </article>
+  ))}
+</Layout>
